@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALATAU CUTS — Барбершоп в Алматы</title>
+  <style>
+    :root {
+      --bg: #111215;
+      --surface: #1a1c22;
+      --accent: #d4a359;
+      --accent-hover: #e5b66c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a2d37;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 18, 21, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #111215;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 90px 0 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, #23201b 0%, var(--bg) 65%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    /* Services / Price */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-item:last-child {
+      border-bottom: none;
+    }
+
+    .price-name {
+      font-weight: 600;
+    }
+
+    .price-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      margin-left: 16px;
+    }
+
+    /* Booking Form */
+    .booking-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .map-placeholder {
+      background: #14161b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .booking-box {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">ALATAU <span>CUTS</span></div>
+      <nav class="nav-links">
+        <a href="#services">Услуги и цены</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#booking">Запись и контакты</a>
+      </nav>
+      <a href="#booking" class="btn">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Алматы • Ежедневно с 10:00 до 22:00</div>
+        <h1>Мужские стрижки и оформление бороды без лишней суеты</h1>
+        <p>Точная работа мастеров, стерильный инструмент, хороший кофе и удобная онлайн-запись за 30 секунд.</p>
+        <a href="#booking" class="btn">Выбрать время в WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Услуги и прайс</h2>
+        <p class="section-subtitle">Фиксированная стоимость — без скрытых доплат за укладку или мытьё головы.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="price-item">
+              <div>
+                <div class="price-name">Мужская стрижка</div>
+                <div class="price-desc">Мытьё головы, стрижка, укладка стайлингом</div>
+              </div>
+              <div class="price-tag">7 000 ₸</div>
+            </div>
+            <div class="price-item">
+              <div>
+                <div class="price-name">Стрижка машинкой (Fade)</div>
+                <div class="price-desc">Плавный переход несколькими насадками</div>
+              </div>
+              <div class="price-tag">5 500 ₸</div>
+            </div>
+            <div class="price-item">
+              <div>
+                <div class="price-name">Моделирование бороды</div>
+                <div class="price-desc">Распаривание, контур опасной бритвой, масло</div>
+              </div>
+              <div class="price-tag">4 500 ₸</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="price-item">
+              <div>
+                <div class="price-name">Комбо: Стрижка + Борода</div>
+                <div class="price-desc">Полный комплекс за один визит (75 мин)</div>
+              </div>
+              <div class="price-tag">10 500 ₸</div>
+            </div>
+            <div class="price-item">
+              <div>
+                <div class="price-name">Отец + Сын</div>
+                <div class="price-desc">Две стрижки в удобное время</div>
+              </div>
+              <div class="price-tag">11 500 ₸</div>
+            </div>
+            <div class="price-item">
+              <div>
+                <div class="price-name">Камуфляж седины</div>
+                <div class="price-desc">Естественное тонирование за 15 минут</div>
+              </div>
+              <div class="price-tag">5 000 ₸</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advantages">
+      <div class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <p class="section-subtitle">Сервис, в который хочется возвращаться каждый месяц.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Скидка 20% на первый визит</h3>
+            <p style="color: var(--muted); margin-top: 8px;">Познакомьтесь с мастером и атмосферой барбершопа по специальной цене.</p>
+          </div>
+          <div class="card">
+            <h3>Точно по времени</h3>
+            <p style="color: var(--muted); margin-top: 8px;">Ценим ваш график — начинаем стрижку ровно в забронированную минуту.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <div class="booking-box">
+          <div>
+            <h2 class="section-title">Быстрая запись</h2>
+            <p class="section-subtitle">Заполните поля — откроется чат WhatsApp с готовой заявкой.</p>
+
+            <form id="waForm">
+              <div class="form-group">
+                <label for="clientName">Ваше имя</label>
+                <input type="text" id="clientName" placeholder="Например, Арман" required />
+              </div>
+
+              <div class="form-group">
+                <label for="serviceSelect">Услуга</label>
+                <select id="serviceSelect">
+                  <option value="Мужская стрижка (7 000 ₸)">Мужская стрижка — 7 000 ₸</option>
+                  <option value="Комбо: Стрижка + Борода (10 500 ₸)">Комбо: Стрижка + Борода — 10 500 ₸</option>
+                  <option value="Моделирование бороды (4 500 ₸)">Моделирование бороды — 4 500 ₸</option>
+                  <option value="Стрижка машинкой (5 500 ₸)">Стрижка машинкой — 5 500 ₸</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="visitDate">Желаемая дата и время</label>
+                <input type="text" id="visitDate" placeholder="Сегодня в 18:30" required />
+              </div>
+
+              <button type="submit" class="btn" style="width: 100%;">Отправить заявку в WhatsApp</button>
+            </form>
+          </div>
+
+          <div class="map-placeholder">
+            <div>
+              <h3>Адрес в Алматы</h3>
+              <p style="color: var(--muted); margin-top: 10px;">пр. Абая, 52В (рядом со станцией метро Байконур)</p>
+              <p style="color: var(--muted); margin-top: 6px;">График: Пн–Вс, 10:00 – 22:00</p>
+              <p style="color: var(--muted); margin-top: 6px;">Телефон: +7 (700) 000-00-00</p>
+            </div>
+            <div style="margin-top: 24px;">
+              <a href="https://2gis.kz/almaty" target="_blank" rel="noopener" class="btn" style="background: transparent; border: 1px solid var(--accent); color: var(--accent);">
+                Открыть маршрут в 2GIS →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 ALATAU CUTS • Демо-проект для портфолио
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("waForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const service = document.getElementById("serviceSelect").value;
+      const date = document.getElementById("visitDate").value.trim();
+
+      const message = `Здравствуйте! Меня зовут ${name}. Хочу записаться на услугу: ${service}. Удобное время: ${date}.`;
+      const phone = "77000000000"; // Заменяется на номер заказчика
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
